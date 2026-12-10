@@ -511,16 +511,27 @@ def strip_lang(src, drop):
     return "".join(out)
 
 
+# Running Turkish text can write a fact another way: <span data-fact="key" data-fmt="yuzde"></span>.
+# The page script refills data-f elements in the page's language, so these use data-fact and are filled here only.
+FMT = {"yuzde": lambda v: "yüzde " + v[1:] if v.startswith("%") else None,  # %30,4 -> yüzde 30,4
+       "bare": lambda v: v[:-1] if v.endswith("★") else None}                 # 2,5★ -> 2,5, the sentence says "yıldız"
+
+
 def prefill(src, page_lang):
     """Write each fact into its empty element, in the language of the nearest lang attribute."""
     edits = []
     for e in elements(src):
-        k = e["attrs"].get("data-f")
+        k = e["attrs"].get("data-f") or e["attrs"].get("data-fact")
         if not k or src[e["inner"]:e["close"]].strip():
             continue
         assert k in FACTS, f"missing fact {k}"
         L_ = next((x for x in [e["attrs"].get("lang")] + e["above"][::-1] if x), page_lang)
-        edits.append((e["inner"], escape(FACTS[k]["tr" if L_.startswith("tr") else "en"], quote=False)))
+        text = FACTS[k]["tr" if L_.startswith("tr") else "en"]
+        if "data-fact" in e["attrs"]:
+            fmt = e["attrs"].get("data-fmt")
+            assert L_.startswith("tr") and fmt in FMT and FMT[fmt](text), f"data-fmt {fmt} does not fit {k} ({text})"
+            text = FMT[fmt](text)
+        edits.append((e["inner"], escape(text, quote=False)))
     for at, text in sorted(edits, reverse=True):
         src = src[:at] + text + src[at:]
     return src
