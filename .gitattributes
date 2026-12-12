@@ -4,3 +4,6 @@ report/index.html linguist-generated
 report/template.html linguist-documentation
 # SQL is the data layer of the study, so count it too.
 *.sql linguist-detectable
+# site/abtest/ pages are built by python/95_ab_essay_pages.py from essay_ab/*.md.
+site/abtest/**/*.html linguist-generated
+site/abtest/abtest.js linguist-generated

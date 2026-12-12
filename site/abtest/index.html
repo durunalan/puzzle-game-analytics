@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How an A/B test fools you: let’s look at Cookie Cats again</title>
+<meta name="description" content="A practical guide to A/B testing, built on one real test. In Cookie Cats, a split check and a placebo group shrink the famous day 7 result by more than half.">
+<meta name="author" content="Duru Ünalan">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#2a1320">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://duruunalan.com/abtest/">
+<link rel="alternate" hreflang="en" href="https://duruunalan.com/abtest/">
+<link rel="alternate" hreflang="tr" href="https://duruunalan.com/abtest/tr/">
+<link rel="alternate" hreflang="x-default" href="https://duruunalan.com/abtest/">
+<link rel="icon" href="https://duruunalan.com/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="https://duruunalan.com/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Duru Ünalan">
+<meta property="og:title" content="How an A/B test fools you: let’s look at Cookie Cats again">
+<meta property="og:description" content="A practical guide to A/B testing, built on one real test. In Cookie Cats, a split check and a placebo group shrink the famous day 7 result by more than half.">
+<meta property="og:url" content="https://duruunalan.com/abtest/">
+<meta property="og:image" content="https://duruunalan.com/abtest/og_en.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How an A/B test fools you: an essay on A/B testing with the Cookie Cats data, by Duru Ünalan.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="article:published_time" content="2026-12-13">
+<meta property="article:modified_time" content="2026-12-13">
+<meta property="article:author" content="https://duruunalan.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How an A/B test fools you: let’s look at Cookie Cats again">
+<meta name="twitter:description" content="A practical guide to A/B testing, built on one real test. In Cookie Cats, a split check and a placebo group shrink the famous day 7 result by more than half.">
+<meta name="twitter:image" content="https://duruunalan.com/abtest/og_en.png?v=1">
+<meta name="twitter:image:alt" content="How an A/B test fools you: an essay on A/B testing with the Cookie Cats data, by Duru Ünalan.">
+<link rel="stylesheet" href="/fonts/fonts.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://duruunalan.com/abtest/#article","url":"https://duruunalan.com/abtest/","mainEntityOfPage":"https://duruunalan.com/abtest/","headline":"How an A/B test fools you: let’s look at Cookie Cats again","description":"A practical guide to A/B testing, built on one real test. In Cookie Cats, a split check and a placebo group shrink the famous day 7 result by more than half.","keywords":"A/B testing, sample ratio mismatch, SRM, peeking, statistical power, sample size calculator, Cookie Cats, mobile games, retention, experimentation","inLanguage":"en","datePublished":"2026-12-13","dateModified":"2026-12-13","wordCount":2282,"image":{"@type":"ImageObject","url":"https://duruunalan.com/abtest/og_en.png","width":1200,"height":630},"author":{"@type":"Person","name":"Duru Ünalan","url":"https://duruunalan.com/"},"publisher":{"@type":"Person","name":"Duru Ünalan","url":"https://duruunalan.com/"},"isPartOf":{"@type":"WebSite","name":"Duru Ünalan","url":"https://duruunalan.com/"},"isBasedOn":["https://github.com/robguilarr/ab_testing_cookie_cats"],"citation":["https://doi.org/10.1017/9781108653985","https://doi.org/10.1145/3292500.3330722","https://doi.org/10.2307/2343787","https://doi.org/10.1145/3097983.3097992","https://doi.org/10.1214/aos/1176344552"],"about":[{"@type":"Thing","name":"A/B testing","sameAs":"https://en.wikipedia.org/wiki/A/B_testing"},{"@type":"Thing","name":"Statistical power","sameAs":"https://en.wikipedia.org/wiki/Power_(statistics)"}],"workTranslation":{"@id":"https://duruunalan.com/abtest/tr/#article"}},{"@type":"SoftwareSourceCode","@id":"https://github.com/mfduru/puzzle-game-analytics","name":"puzzle-game-analytics","codeRepository":"https://github.com/mfduru/puzzle-game-analytics","programmingLanguage":"Python","license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"Duru Ünalan","url":"https://duruunalan.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Duru Ünalan","item":"https://duruunalan.com/"},{"@type":"ListItem","position":2,"name":"How an A/B test fools you: let’s look at Cookie Cats again","item":"https://duruunalan.com/abtest/"}]}]}</script>
+<style>
+:root{color-scheme:light;
+  --page:#fff5ec;--surface:#fffaf6;--ink:#2a1320;--ink-2:#6b5560;--s1:#d92a6b;--s2:#5b45d6;--dn:#b9a3ad;
+  --grid:#efdfdc;--axis:#d6c3c8;--line:rgba(42,19,32,.12);--wash:rgba(217,42,107,.10);--plum:#2a1320;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"Space Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;
+  --page:#160d12;--surface:#21141b;--ink:#f6e9ee;--ink-2:#b9a3ad;--s1:#f2558c;--s2:#8f8cff;--dn:#6b5560;
+  --grid:#33232c;--axis:#4a3742;--line:rgba(255,255,255,.12);--wash:rgba(242,85,140,.14)}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--page);color:var(--ink);font:18px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;text-size-adjust:100%}
+a{color:inherit;text-decoration-color:var(--s1);text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2.5px}
+:focus-visible{outline:2px solid var(--s1);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,18px)}
+.col{max-width:700px;margin:0 auto}
+code{font:.86em var(--mono);overflow-wrap:anywhere}
+.topbar,.hero{--ink:#f6e9ee;--ink-2:#cdb7c1;--s1:#f2558c;--line:rgba(255,255,255,.16);background:var(--plum);color:var(--ink)}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px}
+.brand{font-weight:700;text-decoration:none;font-size:16px;padding:10px 0}
+.langs{display:flex;gap:4px}
+.langs a{display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:650;text-decoration:none;border:1px solid var(--line);border-radius:999px;min-width:48px;min-height:40px;padding:0 12px}
+.langs a[aria-current=page]{background:var(--ink);color:var(--plum);border-color:var(--ink)}
+.hero{padding:clamp(28px,5vw,64px) 0 clamp(44px,6vw,80px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center}
+.eyebrow{font:400 13px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin:0 0 18px}
+h1{font:500 clamp(38px,6vw,68px)/1.04 var(--serif);letter-spacing:-.02em;margin:0 0 22px;text-wrap:balance}
+.dek{font:italic 400 clamp(18px,2.1vw,22px)/1.5 var(--serif);margin:0 0 18px;max-width:46ch}
+.meta{font:13px/1.5 var(--mono);color:var(--ink-2);margin:0 0 28px}
+.get{display:flex;flex-wrap:wrap;gap:10px;margin:0}
+.dl{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 18px;line-height:1.3;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.06);font-weight:650;font-size:15px;text-decoration:none}
+.dl:hover{border-color:var(--s1)}
+.tiles{display:grid;gap:14px;margin:0;align-content:center}
+.tile{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 16px;border-radius:18px;padding:18px 20px;color:#2a1320;box-shadow:0 16px 32px rgba(0,0,0,.3)}
+.tile.a{background:#f78db3}.tile.b{background:#c9c2ff}
+.tile .k{grid-column:1/-1;font:700 12px/1.2 var(--mono);letter-spacing:.07em;text-transform:uppercase;margin:0}
+.tile .n{font:700 clamp(30px,5vw,46px)/1 var(--mono);letter-spacing:-.03em;margin:0}
+.tile .u{font-size:15px;margin:0}
+.tnote{font:12px/1.5 var(--mono);color:var(--ink-2);margin:0}
+@media (max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tnote{grid-column:1/-1}}
+main{padding-top:clamp(44px,6vw,84px)}
+.essay p{margin:0 0 1.15em}
+.essay h2{font:500 clamp(28px,3.6vw,38px)/1.14 var(--serif);letter-spacing:-.015em;margin:2.2em 0 .7em;text-wrap:balance}
+.notes{background:var(--surface);margin-top:clamp(52px,7vw,96px);padding:clamp(44px,6vw,80px) 0;font-size:16px;line-height:1.6}
+.notes h2{font:500 32px/1.15 var(--serif);letter-spacing:-.01em;margin:0 0 .8em}
+.notes section+section{margin-top:3em}
+.notes p{margin:0 0 1em}
+.refh{font:700 12.5px/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);margin:2em 0 .8em}
+.refs{list-style:none;padding:0;margin:0}
+.refs li{padding-left:1.4em;text-indent:-1.4em;margin:0 0 .6em;color:var(--ink-2)}
+.refs a,.refs i{color:var(--ink)}
+.items{margin:0 0 1.15em;padding-left:1.3em}
+.items li{margin:0 0 .6em;padding-left:.2em}
+.items li::marker{color:var(--s1)}
+#checklist .items{list-style:none;padding:0;counter-reset:c}
+#checklist .items li{counter-increment:c;display:grid;grid-template-columns:2.2em 1fr;padding:12px 0;margin:0;border-top:1px solid var(--line)}
+#checklist .items li::before{content:counter(c,decimal-leading-zero);font:700 14px/1.9 var(--mono);color:var(--s1)}
+.fig,.calc{--figbg:var(--surface);margin:2.2em 0 2.4em;padding:20px 20px 4px;background:var(--figbg);border-radius:16px}
+@media (min-width:900px){.fig,.calc{margin-inline:-30px;padding-inline:30px}}
+.ft{display:block;font-size:18px;font-weight:700;line-height:1.3;margin:0 0 4px}
+.fs{display:block;font-size:15px;line-height:1.5;color:var(--ink-2);margin:0 0 12px}
+.lg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--ink-2);margin:0 0 8px}
+.lg span{display:inline-flex;align-items:center;gap:7px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;flex:none}
+.sw.s1{background:var(--s1)}.sw.s2{background:var(--s2)}
+.sw.ref{width:0;height:14px;border-radius:0;border-left:1.5px dashed var(--ink-2)}
+.src{font:12px/1.55 var(--mono);color:var(--ink-2);margin:14px 0 0}
+.src a{color:inherit}
+.plot{position:relative}
+details.tv{border-top:1px solid var(--line);margin-top:12px}
+details.tv summary{cursor:pointer;font-size:14px;color:var(--ink-2);min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
+details.tv summary::-webkit-details-marker{display:none}
+details.tv summary::before{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+details.tv[open] summary::before{transform:rotate(45deg)}
+.scroll{overflow-x:auto;padding-bottom:14px}
+.numtab{border-collapse:collapse;width:100%;font-size:14px}
+.numtab th,.numtab td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.numtab th{font-weight:650;color:var(--ink-2);font-size:13px}
+.numtab .r{text-align:right;font-variant-numeric:tabular-nums}
+/* horizontal bars */
+.hbars{display:grid;gap:18px;margin:16px 0 0}
+.hgt{font-weight:650;font-size:15px;margin:0 0 6px}
+.gap{font:12px/1 var(--mono);color:var(--s1);margin-left:8px;white-space:nowrap}
+.hb{display:grid;grid-template-columns:70px minmax(0,1fr);align-items:center;gap:10px;min-height:30px}
+.hl{font:13px/1 var(--mono);color:var(--ink-2)}
+.ht{display:flex;align-items:center;gap:8px}
+.hv{display:block;height:20px;width:calc(var(--v) * .86%);border-radius:0 5px 5px 0}
+.hv.s1{background:var(--s1)}.hv.s2{background:var(--s2)}
+.hn{font:13px/1 var(--mono);white-space:nowrap}
+/* columns */
+.cols{--h:240px;display:grid;grid-template-columns:44px minmax(0,1fr);grid-template-rows:var(--h) auto auto;margin:30px 0 0}
+.cols .yl{position:relative;grid-area:1/1}
+.cols .yl span{position:absolute;right:8px;bottom:calc(var(--y) * 1%);transform:translateY(50%);font:12px/1 var(--mono);color:var(--ink-2)}
+.cols .area{position:relative;grid-area:1/2;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));border-bottom:1px solid var(--axis)}
+.cols .gl{position:absolute;left:0;right:0;bottom:calc(var(--y) * 1%);border-top:1px solid var(--grid)}
+.cols .gl.ref{border-top:1.5px dashed var(--ink-2);opacity:.7}
+.cols .xl{grid-area:2/2;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));text-align:center;font:12.5px/1.35 var(--sans);color:var(--ink-2);padding-top:8px;gap:6px}
+.cols .xt{grid-area:3/2;text-align:center;font-size:13px;color:var(--ink-2);padding-top:8px}
+.grp{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:center;height:100%;padding:0 22%}
+.bar{position:relative;flex:1 1 0;max-width:46px;height:calc(var(--v) * 1%);border-radius:5px 5px 0 0}
+.bar.s1{background:var(--s1)}.bar.s2{background:var(--s2)}
+.vl{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);font:12px/1 var(--mono);color:var(--ink);white-space:nowrap}
+.wc{position:relative;z-index:1;height:100%;padding:0 16%}
+.wb{position:absolute;left:16%;right:16%;bottom:calc(var(--bot) * 1%);height:calc((var(--top) - var(--bot)) * 1%);border-radius:5px}
+.wb.s1{background:var(--s1)}.wb.s2{background:var(--s2)}
+.wb.dn{background:repeating-linear-gradient(135deg,var(--dn) 0 4px,transparent 4px 8px);border:1.5px solid var(--dn)}
+.wv{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);font:12px/1 var(--mono);white-space:nowrap}
+@media (max-width:520px){.cols{--h:200px;grid-template-columns:36px minmax(0,1fr)}.cols .xl{font-size:11px}.vl,.wv{font-size:11px}.grp{padding:0 12%}}
+/* intervals */
+.ints{display:grid;gap:4px;margin:18px 0 0}
+.irow{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center;gap:8px;min-height:44px}
+.irow .lab{font-size:14px;font-weight:650}
+.irow.xt,.irow.zl{min-height:20px}
+.ticks{position:relative;height:16px;margin:0 12px}
+.ticks span{position:absolute;left:calc(var(--x) * 1%);transform:translateX(-50%);font:11.5px/1 var(--mono);color:var(--ink-2);white-space:nowrap}
+.ticks .zt{color:var(--ink)}
+.trk{position:relative;height:44px;margin:0 12px}
+.zero{position:absolute;left:calc(var(--x) * 1%);top:-6px;bottom:-6px;border-left:1.5px dashed var(--ink-2)}
+.rng{position:absolute;top:50%;height:4px;margin-top:-2px;left:calc(var(--a) * 1%);width:calc((var(--b) - var(--a)) * 1%);border-radius:2px;opacity:.55}
+.rng.s1{background:var(--s1)}.rng.s2{background:var(--s2)}
+.trk .dot{position:absolute;top:50%;left:calc(var(--x) * 1%);width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;box-shadow:0 0 0 2px var(--figbg)}
+.dot.s1{background:var(--s1)}.dot.s2{background:var(--s2)}
+.an{position:absolute;top:50%;left:calc(var(--x) * 1% + 10px);transform:translateY(-50%);font:12px/1 var(--mono);white-space:nowrap}
+@media (max-width:520px){.irow{grid-template-columns:78px minmax(0,1fr)}.irow .lab{font-size:12.5px}}
+/* calculator */
+.calc{padding-bottom:18px}
+.cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;margin:6px 0 18px}
+@media (max-width:600px){.cg{grid-template-columns:minmax(0,1fr)}}
+.cf{display:grid;gap:4px}
+.cl{font-size:14px;font-weight:650}
+.ch{font-size:12.5px;color:var(--ink-2)}
+.cf input,.cf select{font:16px var(--mono);color:var(--ink);background:var(--page);border:1.5px solid var(--axis);border-radius:10px;min-height:44px;padding:8px 12px;width:100%}
+.cf input:focus,.cf select:focus{border-color:var(--s1);outline:none}
+.cr{display:flex;flex-wrap:wrap;gap:10px 28px;padding:16px 18px;border-radius:12px;background:var(--plum);color:#f6e9ee}
+.cr p{margin:0;display:flex;align-items:baseline;gap:8px}
+.cr b{font:700 clamp(24px,3.4vw,32px)/1.1 var(--mono);color:#f78db3}
+.cr span{font-size:14px;color:#cdb7c1}
+.cbad{font-size:14px;color:#f78db3}
+footer{padding:36px 0 56px;font-size:14px;color:var(--ink-2);border-top:1px solid var(--line)}
+footer p{margin:0;max-width:80ch}
+@media (max-width:600px){body{font-size:17px}.fig,.calc{padding-inline:14px}.numtab{font-size:13px}}
+@media print{.topbar,.get,details.tv{display:none}.hero{background:none;color:#000}.fig{break-inside:avoid}}
+</style>
+<script src="/abtest/abtest.js?v=e9c7ff4a02" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="https://duruunalan.com/">duruunalan.com</a>
+    <nav class="langs" aria-label="Language">
+      <a href="/abtest/" hreflang="en" lang="en" title="English" aria-current="page">EN</a>
+      <a href="/abtest/tr/" hreflang="tr" lang="tr" title="Türkçe">TR</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Essay · Experiment design</p>
+      <h1>How an A/B test fools you: let’s look at Cookie Cats again</h1>
+      <p class="dek">An A/B test shows two versions of a product to two random groups and measures which one works better. This essay walks through the steps of a good test once more, using one real test. That test is Cookie Cats, perhaps the most analysed A/B test in mobile games. It is essential reading for anyone who runs tests in product, marketing or data, and for anyone who makes a decision from a test result.</p>
+      <p class="meta"><time datetime="2026-12-13">13 December 2026</time> · 9 min read</p>
+      <p class="get"><a class="dl" href="/puzzle/"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h5.5L12 5v8.5H4zM6 8h4M6 10.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Read the puzzle study</span></a><a class="dl" href="https://github.com/mfduru/puzzle-game-analytics"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>See the code on GitHub</span></a></p>
+    </div>
+    <aside class="tiles" aria-label="Group sizes in the Cookie Cats test"><div class="tile a"><p class="k">Gate at level 30</p><p class="n">44,700</p><p class="u">players</p></div><div class="tile b"><p class="k">Gate at level 40</p><p class="n">45,489</p><p class="u">players</p></div><p class="tnote">An even split would give each group about 45,094 players.</p></aside>
+  </div>
+</section>
+
+<main>
+<article class="essay">
+<div class="wrap"><div class="col">
+<section id="game"><h2>The game and the test</h2>
+<p>Cookie Cats is a puzzle game by the Danish studio Tactile Entertainment, built on matching three pieces of the same colour. At certain levels the game has a gate. A gate is a barrier that pauses the player’s progress for a while. To get to the next level, a player who reaches it either waits or makes an in game purchase. Gates like this are quite common in mobile games. The aim is to give players a break so they do not tire of the game too fast, and to nudge some of them towards a purchase. The studio wanted to test where the first gate should be. Exactly 90,189 players who had just installed the game were split at random into two groups. In one group the gate stayed at level 30 as usual, and in the other it moved to level 40.</p>
+<p>The data has four facts about each player. Which group they were in, how many rounds they played in their first 14 days, whether they came back one day after installing, and whether they came back seven days after. The industry calls the last two day 1 and day 7 retention, that is, the share of players who still play a given number of days after installing.</p>
+<p>The dataset is popular in data science courses and blog posts. Most of those analyses reach the same conclusion. With the gate at level 30, day 7 retention is 19.0%, and with the gate at level 40 it is 18.2%. The gap is 0.82 points and statistically significant. A point here means a percentage point, the plain difference between two percentages. The decision follows, and the gate stays at 30.</p>
+<p>I reanalysed this test for my <a href="/puzzle/">puzzle games study</a>. What I found weakens that decision quite a lot. Below I go through the steps of a good A/B test in order and come back to Cookie Cats at each one. The test passes some of the steps and fails others.</p>
+</section>
+<section id="before"><h2>Before the test: question, metric and power</h2>
+<p>A good test starts with a few sentences written before any data comes in. What am I changing, whom do I expect it to affect, which number will measure success, and how large a difference do I care about. If these sentences are written after the results arrive, people start picking the number that looks best without noticing.</p>
+<p>In Cookie Cats this preparation brings out an important detail. The gate can only affect a player who reaches level 30. Reaching level 30 takes at least 29 rounds. Only 37% of players played that much in their first two weeks. The other 63% never see a gate, whatever group they are in. So the change touches a little over a third of players, and its effect shrinks a lot once it is spread over all of them.</p>
+<p>The main metric also has to be chosen before the test starts. This test has two candidates, day 1 and day 7. I would pick day 7, because the gate brings a wait, and what matters is whether a player comes back after that wait. Choosing in advance really matters here. On day 1 the gap is 0.59 points and not significant, while on day 7 it is significant. Looking at both and keeping the significant one means trying your luck twice.</p>
+<p>The last step of preparation is working out how small a difference the test can catch. Statisticians call this a power analysis. The smaller the difference you want to measure, the more players you need. The 90,189 players of Cookie Cats are enough to catch a gap of about 0.73 points in day 7 retention with 80% probability. An 80% probability means that if a gap of that size really exists, the test finds it four times out of five. Among the players who could reach the gate alone, that threshold rises to 1.51 points. So if the true gap is smaller, the test most likely misses it.</p>
+<p>You can do this calculation for your own test with the tool below. Its starting values come from Cookie Cats.</p>
+<form class="calc" id="calc" data-lang="en" data-bad="Enter a rate above 0 and below 100, and a change that keeps it there." novalidate>
+  <p class="ft">Sample size calculator</p><p class="fs">How many players does each group need. The calculation runs in your browser.</p>
+  <div class="cg">
+    <label class="cf" for="c-base"><span class="cl">Current rate (%)</span><input id="c-base" type="text" inputmode="decimal" autocomplete="off" value="18.2" min="0.1" max="99.9" step="0.1"><span class="ch">for example day 7 retention</span></label>
+    <label class="cf" for="c-mde"><span class="cl">Smallest change you care about (points)</span><input id="c-mde" type="text" inputmode="decimal" autocomplete="off" value="1.0" min="0.01" step="0.1"><span class="ch">in percentage points</span></label>
+    <label class="cf" for="c-power"><span class="cl">Power</span><select id="c-power"><option value="0.8" selected>80%</option><option value="0.9">90%</option></select></label>
+    <label class="cf" for="c-alpha"><span class="cl">Significance level</span><select id="c-alpha"><option value="0.05" selected>5%</option><option value="0.01">1%</option></select></label>
+    <label class="cf" for="c-daily"><span class="cl">New players a day (optional)</span><input id="c-daily" type="text" inputmode="decimal" autocomplete="off" value="" min="1" step="1"><span class="ch">to estimate how long the test runs</span></label>
+  </div>
+  <div class="cr" aria-live="polite">
+    <p><b id="c-per">22,866</b> <span>players in each group</span></p>
+    <p><b id="c-total">45,732</b> <span>players in total</span></p>
+    <p id="c-days-row" hidden><b id="c-days"></b> <span>days at this pace</span></p>
+    <p class="cbad" id="c-bad" hidden></p>
+  </div>
+  <p class="src">With Cookie Cats’ day 7 retention of 18.2% and a change of 1 point, each group needs 22,866 players at 80% power and a 5% significance level.</p>
+</form>
+</section>
+<section id="split"><h2>The first check: the size of the groups</h2>
+<p>Two groups split at random should be about the same size. In Cookie Cats the gate 30 group has 44,700 players and the gate 40 group has 45,489. An even split would put both near 45,094. The gap is 789 players. That looks small, but in a test of 90 thousand people the chance of a gap this large by luck is about 0.9%, fewer than one test in a hundred.</p>
+<p>This is called a sample ratio mismatch, or SRM for short. Researchers from Microsoft’s experimentation team treat it as the first check to run before trusting any result (<a href="https://doi.org/10.1145/3292500.3330722">Fabijan et al., 2019</a>). When a group is missing players, the missing players are rarely a random set of people. A bug or a filter drops a certain kind of player from one group. Then the two groups are no longer made of the same kind of people.</p>
+<p>To find where the missing players are, I split the players into those who could reach the gate and those who could not. The position of the gate cannot change this split, because the game is exactly the same in both groups up to round 29. Among players who could reach the gate the groups are almost equal, 16,958 against 16,924. Among those who could never reach it, the gate 40 group has 823 more players. So the missing players dropped out of the gate 30 group, and they are players who played little.</p>
+<figure class="fig" id="fig-split">
+  <figcaption><span class="ft">The missing players never reach the gate</span><span class="fs">Players in each group, split by whether they could reach the gate (29 rounds or more).</span></figcaption>
+  <div class="lg"><span><i class="sw s1" aria-hidden="true"></i>Gate 30</span><span><i class="sw s2" aria-hidden="true"></i>Gate 40</span></div>
+  <div class="plot hbars" role="img" aria-label="Bar chart. Among players who could never reach the gate, gate 30 has 27,742 and gate 40 has 28,565. Among players who could reach it, gate 30 has 16,958 and gate 40 has 16,924."><div class="hg"><p class="hgt">Could never reach the gate <span class="gap">823 more in gate 40</span></p><div class="hb"><span class="hl">Gate 30</span><span class="ht"><span class="hv s1" style="--v:92.47"></span><span class="hn">27,742</span></span></div><div class="hb"><span class="hl">Gate 40</span><span class="ht"><span class="hv s2" style="--v:95.22"></span><span class="hn">28,565</span></span></div></div><div class="hg"><p class="hgt">Could reach the gate <span class="gap">34 more in gate 30</span></p><div class="hb"><span class="hl">Gate 30</span><span class="ht"><span class="hv s1" style="--v:56.53"></span><span class="hn">16,958</span></span></div><div class="hb"><span class="hl">Gate 40</span><span class="ht"><span class="hv s2" style="--v:56.41"></span><span class="hn">16,924</span></span></div></div></div>
+  <p class="src">Cookie Cats A/B test data, 90,189 players · computed with <a href="https://github.com/mfduru/puzzle-game-analytics/blob/main/python/21_ab_guide.py"><code>21_ab_guide.py</code></a></p>
+  <details class="tv"><summary>Table view</summary><div class="scroll"><table class="numtab"><thead><tr><th>Players</th><th class=r>Gate 30</th><th class=r>Gate 40</th><th class=r>Gap</th><th class=r>p value</th></tr></thead><tbody><tr><td>Could never reach the gate</td><td class=r>27,742</td><td class=r>28,565</td><td class=r>823</td><td class=r>0.0005</td></tr><tr><td>Could reach the gate</td><td class=r>16,958</td><td class=r>16,924</td><td class=r>34</td><td class=r>0.86</td></tr></tbody></table></div></details>
+</figure>
+</section>
+<section id="placebo"><h2>The players who never saw a gate</h2>
+<p>This split has one more use. For players who never see a gate, there can be no real difference between the groups, because the game is identical for them. Such a group is called a placebo group, after the dummy pill given alongside a drug in medical trials. If a difference shows up here, the gate cannot be its cause.</p>
+<p>Among players who never saw a gate, day 7 retention is 4.12% in the gate 30 group and 3.84% in the gate 40 group. The gap is 0.27 points. On its own it is not statistically significant, but it is not zero either, and it again favours gate 30. The missing players played little and most likely would not have come back, so the gate 30 group looks a little more loyal than it is.</p>
+</section>
+<section id="fair"><h2>A fair comparison</h2>
+<p>Put these two findings side by side and it becomes clear that the 0.82 point gap does not all come from the gate. Part of it comes from the two groups being made of different players.</p>
+<p>For a fairer estimate I first measured the effect of the gate only among players who could reach it, because there the two groups are equal. Then I multiplied that effect by those players’ share of all players, 37.2%. I took that share from the gate 40 group, which is complete. For players who never see a gate the true effect is zero, so the effect over all players equals this product. The chart below shows how the 0.82 points melt away step by step.</p>
+<figure class="fig" id="fig-waterfall">
+  <figcaption><span class="ft">How 0.82 points become 0.36</span><span class="fs">Gap in day 7 retention between gate 30 and gate 40, in percentage points.</span></figcaption>
+  
+  <div class="plot cols wf" role="img" aria-label="Waterfall chart. The usual gap of 0.82 points loses 0.29 points to the different mix of players and 0.17 points to the gap among players who never saw a gate, which leaves 0.36 points."><div class="yl" aria-hidden="true"><span style="--y:0">0.00</span><span style="--y:25">0.25</span><span style="--y:50">0.50</span><span style="--y:75">0.75</span><span style="--y:100">1.00</span></div><div class="area"><span class="gl" style="--y:25"></span><span class="gl" style="--y:50"></span><span class="gl" style="--y:75"></span><span class="gl" style="--y:100"></span><div class="wc"><span class="wb s1" style="--top:82.01;--bot:0.00"><span class="wv">0.82 pts</span></span></div><div class="wc"><span class="wb dn" style="--top:82.01;--bot:53.23"><span class="wv">↓ 0.29</span></span></div><div class="wc"><span class="wb dn" style="--top:53.23;--bot:36.11"><span class="wv">↓ 0.17</span></span></div><div class="wc"><span class="wb s2" style="--top:36.11;--bot:0.00"><span class="wv">0.36 pts</span></span></div></div><div class="xl" aria-hidden="true"><span>Usual analysis</span><span>Different players in the groups</span><span>Gap among players who never saw a gate</span><span>Fair estimate</span></div></div>
+  <p class="src">Cookie Cats A/B test data · computed with <a href="https://github.com/mfduru/puzzle-game-analytics/blob/main/python/20_gate_experiment.py"><code>20_gate_experiment.py</code></a> and <a href="https://github.com/mfduru/puzzle-game-analytics/blob/main/python/21_ab_guide.py"><code>21_ab_guide.py</code></a></p>
+  <details class="tv"><summary>Table view</summary><div class="scroll"><table class="numtab"><thead><tr><th>Step</th><th class=r>Points</th></tr></thead><tbody><tr><td>Usual analysis</td><td class=r>0.82</td></tr><tr><td>Different players in the groups</td><td class=r>↓ 0.29</td></tr><tr><td>Gap among players who never saw a gate</td><td class=r>↓ 0.17</td></tr><tr><td>Fair estimate</td><td class=r>0.36</td></tr></tbody></table></div></details>
+</figure>
+<p>The result is 0.36 points, less than half the usual figure. Its confidence interval runs from 0.05 points in favour of gate 40 to 0.76 points in favour of gate 30. A confidence interval shows where the true difference would most likely fall if the same test were run many times. This interval includes zero, so this data cannot show for certain that moving the gate to 40 lowers day 7 retention. The p value is about 0.08. A p value is the chance of seeing a difference at least this large by luck when there is in fact no difference at all. The usual threshold is 0.05, so the result stays above it.</p>
+<figure class="fig" id="fig-intervals">
+  <figcaption><span class="ft">The fair estimate’s interval includes zero</span><span class="fs">Gap in day 7 retention in favour of gate 30, in percentage points, with a 95% interval.</span></figcaption>
+  
+  <div class="plot ints" role="img" aria-label="Interval chart. The usual analysis gives 0.82 points, from 0.31 to 1.33. The fair estimate gives 0.36 points, from 0.05 in favour of gate 40 to 0.76 in favour of gate 30, so it includes zero."><div class="irow xt" aria-hidden="true"><span class="lab"></span><span class="ticks"><span style="--x:14.29">0.0</span><span style="--x:42.86">0.5</span><span style="--x:71.43">1.0</span><span style="--x:100.00">1.5</span></span></div><div class="irow"><span class="lab">Usual analysis</span><span class="trk"><span class="zero" style="--x:14.29"></span><span class="rng s1" style="--a:32.12;--b:90.18"></span><span class="dot s1" style="--x:61.15"></span><span class="an" style="--x:90.18">0.82</span></span></div><div class="irow"><span class="lab">Fair estimate</span><span class="trk"><span class="zero" style="--x:14.29"></span><span class="rng s2" style="--a:11.62;--b:57.79"></span><span class="dot s2" style="--x:34.92"></span><span class="an" style="--x:57.79">0.36</span></span></div><div class="irow zl" aria-hidden="true"><span class="lab"></span><span class="ticks"><span class="zt" style="--x:14.29">No difference</span></span></div></div>
+  <p class="src">Two proportion z test for the usual analysis, bootstrap with 4,000 resamples for the fair estimate · <a href="https://github.com/mfduru/puzzle-game-analytics/blob/main/python/20_gate_experiment.py"><code>20_gate_experiment.py</code></a></p>
+  <details class="tv"><summary>Table view</summary><div class="scroll"><table class="numtab"><thead><tr><th>Estimate</th><th class=r>Gap</th><th>95% interval</th><th class=r>p value</th></tr></thead><tbody><tr><td>Usual analysis</td><td class=r>0.82</td><td>0.31 to 1.33</td><td class=r>0.002</td></tr><tr><td>Fair estimate</td><td class=r>0.36</td><td>0.05 for gate 40 to 0.76 for gate 30</td><td class=r>0.079</td></tr></tbody></table></div></details>
+</figure>
+<p>In business terms, for every 100,000 players who install the game, the usual analysis says 820 fewer come back on day 7. The fair estimate says 361. Its interval runs from a small gain of 47 players to a loss of about 760.</p>
+</section>
+<section id="peeking"><h2>The cost of peeking</h2>
+<p>The Cookie Cats data does not say on which day each player joined the test. So I explain this step with a simulation. It is also where the most common mistake in testing happens. People look at the results every day while the test runs and stop it on the first day the difference looks significant.</p>
+<p>To see what that does, I simulated exactly 20,000 A/A tests. In an A/A test both groups see the same thing, so there is no real difference between them. Each test has as many players as Cookie Cats, and day 7 retention is 18.6%, as in Cookie Cats. Players arrive evenly over 14 days.</p>
+<p>With a single look at the very end, 4.9% of the tests come out significant by mistake. That is close to the expected 5%, which is exactly what a 0.05 threshold means. Looking every day and stopping on the first significant day raises that share to 21.9%. So with no real difference at all, about one test in five finds a winner.</p>
+<figure class="fig" id="fig-peeking">
+  <figcaption><span class="ft">Looking every day finds winners that are not there</span><span class="fs">Share of A/A tests (no real difference) that come out significant, by how often the results are checked.</span></figcaption>
+  <div class="lg"><span><i class="sw ref" aria-hidden="true"></i>5%: the intended error rate</span></div>
+  <div class="plot cols pk" role="img" aria-label="Column chart. With one look at the end, 4.9% of A/A tests come out significant. With a look every day, 21.9% do." style="--n:6"><div class="yl" aria-hidden="true"><span style="--y:0">0%</span><span style="--y:20">5%</span><span style="--y:40">10%</span><span style="--y:60">15%</span><span style="--y:80">20%</span><span style="--y:100">25%</span></div><div class="area"><span class="gl ref" style="--y:20"></span><span class="gl" style="--y:40"></span><span class="gl" style="--y:60"></span><span class="gl" style="--y:80"></span><span class="gl" style="--y:100"></span><div class="grp"><span class="bar s2" style="--v:19.78"><span class="vl">4.9%</span></span></div><div class="grp"><span class="bar s2" style="--v:32.80"><span class="vl">8.2%</span></span></div><div class="grp"><span class="bar s2" style="--v:42.14"><span class="vl">10.5%</span></span></div><div class="grp"><span class="bar s2" style="--v:56.06"><span class="vl">14.0%</span></span></div><div class="grp"><span class="bar s2" style="--v:65.72"><span class="vl">16.4%</span></span></div><div class="grp"><span class="bar s1" style="--v:87.64"><span class="vl">21.9%</span></span></div></div><div class="xl" aria-hidden="true"><span>Once, at the end</span><span>2 times</span><span>3 times</span><span>5 times</span><span>7 times</span><span>Every day</span></div><div class="xt" aria-hidden="true">Looks at the results over 14 days</div></div>
+  <p class="src">20,000 simulated A/A tests, each with 90,189 players and 18.6% retention · <a href="https://github.com/mfduru/puzzle-game-analytics/blob/main/python/21_ab_guide.py"><code>21_ab_guide.py</code></a></p>
+  <details class="tv"><summary>Table view</summary><div class="scroll"><table class="numtab"><thead><tr><th>Looks</th><th class=r>Significant by mistake</th></tr></thead><tbody><tr><td>Once, at the end</td><td class=r>4.9%</td></tr><tr><td>2 times</td><td class=r>8.2%</td></tr><tr><td>3 times</td><td class=r>10.5%</td></tr><tr><td>5 times</td><td class=r>14.0%</td></tr><tr><td>7 times</td><td class=r>16.4%</td></tr><tr><td>Every day</td><td class=r>21.9%</td></tr></tbody></table></div></details>
+</figure>
+<p>Stopping early also inflates the difference. Nearly half of the stopped tests stop within the first three days. When they stop, they show an average gap of 1.30 points. Had the same tests run for all 14 days, the average gap would have shrunk to 0.34 points, and only 23% of them would still have been significant at the end. So a test stopped early both finds a difference that is not there and makes it look almost four times larger.</p>
+<p>Statisticians call this repeated significance testing, and it has been known since the 1960s (<a href="https://doi.org/10.2307/2343787">Armitage, McPherson and Rowe, 1969</a>). The fix is simple. Either set the number of players in advance and look only at the end, or use statistical methods built for continuous monitoring (<a href="https://doi.org/10.1145/3097983.3097992">Johari et al., 2017</a>).</p>
+</section>
+<section id="mean"><h2>The trap of the average</h2>
+<p>Besides retention there is the number of rounds played. Players in the gate 30 group played 52.5 rounds on average in their first 14 days, and players in the gate 40 group played 51.3. At first glance gate 30 looks better again.</p>
+<p>But the gate 30 group has one player with 49,854 rounds. The next highest player stops at 2,961. 49,854 rounds in two weeks means more than 3,500 rounds a day, which is most likely a data error or a bot. Remove this one player and the gate 30 average drops to 51.3 too, and the gap disappears. The median player played 16 or 17 rounds in both groups. The median is the value in the very middle once players are sorted, so extreme values like this one do not move it.</p>
+<p>For metrics where a few people take very high values, such as rounds played or money spent, looking only at the average can be quite misleading. Look at the median, at the whole distribution and at the few records at the very top too. By the way, 3,994 players installed the game and never played a single round.</p>
+</section>
+<section id="decision"><h2>Significant and important</h2>
+<p>A statistically significant result means there is enough evidence that the difference is not luck. Whether the difference matters to the business is a separate question. Looking at both together, this is how Cookie Cats comes out.</p>
+<ul class="items"><li>This data cannot show that moving the gate to 40 lowers day 7 retention. If there is harm, it is most likely a loss of a few hundred players per 100,000.</li><li>Where the gate sits also affects revenue, because some players who wait at a gate make a purchase. The dataset has no revenue. So any decision made from this test rests on only part of the picture.</li><li>To catch an effect of 0.36 points with 80% probability, a new test with a clean split would need about 219,500 players. That is 2.4 times the original test.</li></ul>
+<p>So my advice is to find the cause of the split problem first. Once it is fixed, run a new test that is large enough, or make the decision together with revenue data. Keeping the gate at 30 may not be the wrong decision. It is just not as solid a decision as the usual analysis makes it look.</p>
+</section>
+<section id="checklist"><h2>Checklist</h2>
+<p>A short list to keep next to you for your next test.</p>
+<ul class="items"><li>Before the test starts, write down the hypothesis, the main metric and the smallest difference you care about.</li><li>Think about who can actually see the change, and measure the effect among those players too.</li><li>Work out the number of players you need in advance, and do not stop the test before it ends.</li><li>Check the size of the groups before you look at any result.</li><li>If there is a group the change cannot touch, use it as a placebo group.</li><li>Look at the confidence interval as well as the p value.</li><li>Look at the median and the extreme values as well as the average.</li><li>Make the decision on the business impact as well as on statistical significance.</li></ul>
+<p>If the next time you run an A/B test you check the size of the two groups before the results table, this essay has done its job.</p>
+</section>
+</div></div>
+<div class="notes"><div class="wrap"><div class="col">
+<section id="method"><h2>Method</h2>
+<p><b>Data.</b> The public copy of the Cookie Cats A/B test data, 90,189 rows. Each row has a player number, a group (gate_30 or gate_40), the number of rounds in the first 14 days, and day 1 and day 7 retention.</p>
+<p><b>Retention gaps.</b> A z test for two proportions. Confidence intervals are 95% Wald intervals. p values are two sided.</p>
+<p><b>Split check.</b> A chi squared goodness of fit test with one degree of freedom for the total group sizes, and exact binomial tests for the subgroups. A player who could reach the gate is one who played at least 29 rounds in the first 14 days. Failed attempts count as rounds too, so 29 rounds are needed to reach the gate but are not enough on their own. That is why I call this group the players who could reach the gate. The game is the same in both groups up to round 29, so the gate’s position cannot change this split.</p>
+<p><b>Fair estimate.</b> The share of players who could reach the gate in the gate 40 group, multiplied by the day 7 gap among those players. The confidence interval and p value come from a bootstrap with 4,000 resamples, each group resampled on its own (<a href="https://doi.org/10.1214/aos/1176344552">Efron, 1979</a>). A bootstrap draws new samples with replacement from the data again and again to measure how much an estimate moves.</p>
+<p><b>Power and sample size.</b> The normal approximation formula for a two sided 5% significance level and 80% power. The calculator on this page uses the same formula and runs entirely in your browser.</p>
+<p><b>Simulation.</b> 20,000 A/A tests. In each test 90,189 players arrive evenly over 14 days and each player is assigned to a group by a coin flip. Each player’s chance of coming back on day 7 is 18.6% in both groups, the Cookie Cats average. At the end of every day a z test is run on all players who have arrived so far.</p>
+<p><b>Code.</b> Every number on this page comes from two scripts in the <a href="https://github.com/mfduru/puzzle-game-analytics">puzzle study’s repository</a> on GitHub, <a href="https://github.com/mfduru/puzzle-game-analytics/blob/main/python/20_gate_experiment.py"><code>20_gate_experiment.py</code></a> and <a href="https://github.com/mfduru/puzzle-game-analytics/blob/main/python/21_ab_guide.py"><code>21_ab_guide.py</code></a>. The cleaned Cookie Cats data is also in the <a href="/puzzle/puzzle_game_data.xlsx">puzzle study’s Excel file</a>.</p>
+</section>
+<section id="sources"><h2>Sources</h2>
+<p class="refh">Data</p>
+<ul class="refs"><li>Tactile Entertainment, Cookie Cats A/B test data. Public copy: <a href="https://github.com/robguilarr/ab_testing_cookie_cats">github.com/robguilarr/ab_testing_cookie_cats</a>.</li></ul>
+<p class="refh">Methods</p>
+<ul class="refs"><li>Kohavi, R., Tang, D. and Xu, Y. (2020). <i>Trustworthy Online Controlled Experiments: A Practical Guide to A/B Testing.</i> Cambridge University Press. <a href="https://doi.org/10.1017/9781108653985">doi.org/10.1017/9781108653985</a></li><li>Fabijan, A., Gupchup, J., Gupta, S., Omhover, J., Qin, W., Vermeer, L. and Dmitriev, P. (2019). Diagnosing Sample Ratio Mismatch in Online Controlled Experiments. <i>KDD 2019.</i> <a href="https://doi.org/10.1145/3292500.3330722">doi.org/10.1145/3292500.3330722</a></li><li>Armitage, P., McPherson, C. K. and Rowe, B. C. (1969). Repeated Significance Tests on Accumulating Data. <i>Journal of the Royal Statistical Society, Series A.</i> <a href="https://doi.org/10.2307/2343787">doi.org/10.2307/2343787</a></li><li>Johari, R., Koomen, P., Pekelis, L. and Walsh, D. (2017). Peeking at A/B Tests. <i>KDD 2017.</i> <a href="https://doi.org/10.1145/3097983.3097992">doi.org/10.1145/3097983.3097992</a></li><li>Efron, B. (1979). Bootstrap Methods: Another Look at the Jackknife. <i>The Annals of Statistics.</i> <a href="https://doi.org/10.1214/aos/1176344552">doi.org/10.1214/aos/1176344552</a></li></ul>
+<p class="refh">Software</p>
+<ul class="refs"><li>Python 3 and NumPy (<a href="https://doi.org/10.1038/s41586-020-2649-2">Harris et al., 2020</a>). The puzzle study’s analysis also uses SciPy and DuckDB. Code: <a href="https://github.com/mfduru/puzzle-game-analytics/blob/main/python/20_gate_experiment.py"><code>20_gate_experiment.py</code></a> and <a href="https://github.com/mfduru/puzzle-game-analytics/blob/main/python/21_ab_guide.py"><code>21_ab_guide.py</code></a>.</li></ul>
+</section>
+</div></div></div>
+</article>
+</main>
+
+<footer><div class="wrap"><div class="col">
+  <p>By Duru Ünalan, December 2026. Independent analysis of a public copy of the Cookie Cats A/B test data. It is not affiliated with or endorsed by Tactile Entertainment. Built with Python. <a href="https://duruunalan.com/">duruunalan.com</a></p>
+</div></div></footer>
+</body>
+</html>

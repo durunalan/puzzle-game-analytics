@@ -35,10 +35,13 @@ step() {  # title log command...: run one step and keep its console output next 
 step "02 database (DuckDB)"         ""                "$PY" python/02_build_db.py
 step "10 level difficulty (R)"      10_difficulty.log "$RS" R/10_difficulty_irt.R
 step "20 gate experiment"           20_gate.log       "$PY" python/20_gate_experiment.py
+step "21 A/B essay numbers"        21_ab_guide.log   "$PY" python/21_ab_guide.py
 step "30 review topics"             30_topics.log     "$PY" python/30_reviews_topics.py
 step "30 review words (R)"          30_words.log      "$RS" R/30_reviews_words.R
 step "40 market snapshot"           ""                "$PY" python/40_market.py
 step "90 report"                    ""                "$PY" python/90_build_report.py
 step "91 link preview images"      ""                "$PY" python/91_og_images.py
 step "92 cleaned data (Excel)"     ""                "$PY" python/92_export_excel.py
-echo; echo "done: report/index.html and report/site/puzzle/"
+step "95 A/B essay pages"          ""                "$PY" python/95_ab_essay_pages.py
+step "96 A/B essay preview images" ""                "$PY" python/96_ab_og_images.py
+echo; echo "done: report/index.html, report/site/puzzle/ and site/abtest/"

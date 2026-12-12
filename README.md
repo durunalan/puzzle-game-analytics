@@ -58,12 +58,15 @@ are never written to disk.
 | 02 | SQL (DuckDB) | `sql/01_build.sql`, run by `python/02_build_db.py` | typed tables; suspicious rows get a quality flag and stay in the data | `data/processed/puzzle.duckdb` |
 | 10 | R | `R/10_difficulty_irt.R` | Rasch model as a mixed model in lme4, checked in glmmTMB; selection check; lives simulation | `results/difficulty.json` |
 | 20 | Python | `python/20_gate_experiment.py` | group size checks, placebo group, corrected effect with bootstrap, where players stop, power | `results/gate.json` |
+| 21 | Python (NumPy) | `python/21_ab_guide.py` | the numbers for the A/B testing essay: group sizes, the 0.82 to 0.36 bridge, power, and 20,000 simulated A/A tests checked every day | `results/ab_guide.json` |
 | 30 | Python | `python/30_reviews_topics.py` | weighted word counts and NMF; number of topics chosen by stability, with NPMI coherence | `results/topics.json` |
 | 30 | R | `R/30_reviews_words.R` | Fightin' Words on document frequency; ordinal regression of stars on topics | `results/words.json` |
 | 40 | Python | `python/40_market.py` | chart shares by genre, studio and country | `results/market.json` |
 | 90 | Python | `python/90_build_report.py` | computes every number in the text, in both languages, and fills `report/template.html`; writes one page per language for the site, with search engine tags and every number already in the HTML | `report/index.html`, `report/site/puzzle/` |
 | 91 | Python | `python/91_og_images.py` | link preview images (1200 x 630) in the site's font | `report/site/puzzle/og_*.png` |
 | 92 | Python | `python/92_export_excel.py` | the cleaned data as one Excel file: README, a column dictionary, seven sheets, no review text | `report/site/puzzle/puzzle_game_data.xlsx` |
+| 95 | Python (standard library) | `python/95_ab_essay_pages.py` | the essay [How an A/B test fools you](https://duruunalan.com/abtest/) from `essay_ab/*.md`, one page per language, with HTML charts and the sample size calculator (`web/abtest.js`); stops if any number from `results/ab_guide.json` is missing from the text | `site/abtest/` |
+| 96 | Python | `python/96_ab_og_images.py` | link preview images for the essay | `site/abtest/og_*.png` |
 
 `results/*.log` keep the console output of each model run, including the model comparison tables.
 
