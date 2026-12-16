@@ -78,6 +78,7 @@ h1{font:500 clamp(38px,6vw,68px)/1.04 var(--serif);letter-spacing:-.02em;margin:
 .tile .u{font-size:15px;margin:0}
 .tnote{font:12px/1.5 var(--mono);color:var(--ink-2);margin:0}
 @media (max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tnote{grid-column:1/-1}}
+@media (max-width:520px){.tile{grid-template-columns:minmax(0,1fr);padding:14px 16px}}
 main{padding-top:clamp(44px,6vw,84px)}
 .essay p{margin:0 0 1.15em}
 .essay h2{font:500 clamp(28px,3.6vw,38px)/1.14 var(--serif);letter-spacing:-.015em;margin:2.2em 0 .7em;text-wrap:balance}
@@ -89,6 +90,7 @@ main{padding-top:clamp(44px,6vw,84px)}
 .refs{list-style:none;padding:0;margin:0}
 .refs li{padding-left:1.4em;text-indent:-1.4em;margin:0 0 .6em;color:var(--ink-2)}
 .refs a,.refs i{color:var(--ink)}
+.refs a{overflow-wrap:anywhere}
 .items{margin:0 0 1.15em;padding-left:1.3em}
 .items li{margin:0 0 .6em;padding-left:.2em}
 .items li::marker{color:var(--s1)}
